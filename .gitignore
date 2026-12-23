@@ -1,0 +1,33 @@
+# Compiled Java class files & build output
+*.class
+out/
+bin/
+build/
+target/
+
+# Package files (kecuali driver JDBC di folder lib/)
+*.jar
+*.war
+*.ear
+!lib/*.jar
+
+# Log & crash files
+*.log
+hs_err_pid*
+replay_pid*
+
+# IDE - VS Code (opsional: hapus baris .vscode/ jika ingin settings.json ikut ter-push)
+.vscode/
+
+# IDE - IntelliJ IDEA & Eclipse & NetBeans
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+nbproject/private/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
