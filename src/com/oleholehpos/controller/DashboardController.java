@@ -33,23 +33,24 @@ public class DashboardController {
                     view,
                     "Gagal memuat dashboard admin: " + e.getMessage(),
                     "Error",
-                    JOptionPane.ERROR_MESSAGE
-            );
+                    JOptionPane.ERROR_MESSAGE);
         }
     }
 
     public void muatDashboardKasir(KasirDashboardPanel view) {
         User user = SessionManager.getCurrentUser();
-        if (user == null) return;
+        if (user == null)
+            return;
 
         try {
             Map<String, Object> ringkasan = laporanService.getRingkasanHariIni(user.getIdUser());
             int jumlahTransaksi = (int) ringkasan.get("jumlahTransaksi");
+            double totalNilai = (double) ringkasan.get("totalOmzet");
 
             List<Produk> stokMenipis = produkService.getStokMenipis(5);
             List<Produk> hampirExpired = produkService.getHampirKedaluwarsa(14);
 
-            view.tampilkanRingkasan(jumlahTransaksi);
+            view.tampilkanRingkasan(jumlahTransaksi, totalNilai);
             view.tampilkanStokMenipis(stokMenipis);
             view.tampilkanKedaluwarsa(hampirExpired);
         } catch (Exception e) {
@@ -57,8 +58,7 @@ public class DashboardController {
                     view,
                     "Gagal memuat dashboard kasir: " + e.getMessage(),
                     "Error",
-                    JOptionPane.ERROR_MESSAGE
-            );
+                    JOptionPane.ERROR_MESSAGE);
         }
     }
 }
